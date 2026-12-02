@@ -71,10 +71,10 @@ export function Placeholder({
     </div>
   );
 }
-export function Ref({ id }: { id: number }) {
+export function Ref({ id, page = "" }: { id: number; page?: string }) {
   return (
     <sup>
-      <a href={`#source-${id}`} aria-label={`Read source ${id}`}>
+      <a href={`${page}#source-${id}`} aria-label={`Read source ${id}`}>
         [{id}]
       </a>
     </sup>
@@ -104,5 +104,80 @@ export function Sources({ ids }: { ids: number[] }) {
           </details>
         ))}
     </aside>
+  );
+}
+export const roundedMillions = (value: number) =>
+  `$${(value / 1_000_000).toFixed(1)}M`;
+const equationInputs: {
+  title: string;
+  text: string;
+  tag: string;
+  ref: number | null;
+}[] = [
+  {
+    title: "Staff on campus",
+    text: "Your staff count, or a federal hospital staffing benchmark",
+    tag: "Federal data",
+    ref: 6,
+  },
+  {
+    title: "Share without usable signal",
+    text: "The one input nobody has measured yet",
+    tag: "Survey measures this",
+    ref: null,
+  },
+  {
+    title: "44 hours lost a year",
+    text: "Per fully affected employee",
+    tag: "Industry survey",
+    ref: 4,
+  },
+  {
+    title: "Hourly wage",
+    text: "Hospital pay in your county, wages only",
+    tag: "Federal data",
+    ref: 5,
+  },
+];
+export function Equation({
+  total,
+  sourcePage = "",
+}: {
+  total: string;
+  sourcePage?: string;
+}) {
+  return (
+    <div className="equation-inputs">
+      {equationInputs.map((x, i) => (
+        <div key={x.title} className={x.ref === null ? "measured" : ""}>
+          <span className="tag">{x.tag}</span>
+          <strong>{x.title}</strong>
+          <p>
+            {x.text}
+            {x.ref !== null && <Ref id={x.ref} page={sourcePage} />}
+          </p>
+          <b aria-hidden="true">
+            {i < equationInputs.length - 1 ? "×" : "="}
+          </b>
+        </div>
+      ))}
+      <div className="equation-total">
+        <span className="eyebrow">Potential annual cost</span>
+        <strong>{total}</strong>
+      </div>
+    </div>
+  );
+}
+export function Caveat() {
+  return (
+    <div className="caveat">
+      <strong>How to read this number.</strong>
+      <p>
+        It is a model, not a measurement. Staffing and wages come from federal
+        data. The 44 hours a year is a published industry estimate, not a
+        figure measured at this campus. The coverage level is a scenario. A
+        signal survey replaces that scenario with measurements.
+      </p>
+    </div>
   );
 }

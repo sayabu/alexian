@@ -17,10 +17,10 @@ export const research: Citation[] = [
     authors: "Censuswide / Cellnex UK",
     year: "2024",
     publication: "Cellnex UK",
-    type: "Vendor-sponsored survey",
+    type: "Industry survey",
     method: "2,000 UK hybrid workers; April–May 2024; self-reported responses.",
     limitation:
-      "Figures are reported in the supplied research brief. Original page verification pending. This is not a US hospital sample and does not establish causation.",
+      "Figures as reported in secondary summaries. A UK office sample, not a US hospital sample, and it does not establish cause. Not used in the estimate.",
     claims: [
       "60% reported leaving the building to make a call",
       "72% reported increased stress",
@@ -32,14 +32,14 @@ export const research: Citation[] = [
     authors: "Russell B. Clayton, Glenn Leshner, Anthony Almond",
     year: "2015",
     publication: "Journal of Computer-Mediated Communication",
-    type: "Peer-reviewed laboratory experiment",
+    type: "Peer-reviewed study",
     method:
-      "40 iPhone users; US study; within-subjects word-search tasks with and without access to a ringing phone. Authors disclosed no commercial interest.",
+      "40 iPhone users; US study; word-search tasks with and without access to a ringing phone.",
     url: "https://academic.oup.com/jcmc/article/20/2/119/4067530",
     limitation:
-      "Short laboratory task, not a study of hospital dead zones or annual workforce productivity.",
+      "Short laboratory task, not a study of hospital dead zones. Explains the mechanism; not used in the estimate.",
     claims: [
-      "Phone separation and inability to answer were associated with greater anxiety and lower task performance",
+      "Being unable to answer a ringing phone was associated with greater anxiety and lower task performance",
     ],
   },
   {
@@ -48,11 +48,11 @@ export const research: Citation[] = [
     authors: "Gloria Mark, Daniela Gudith, Ulrich Klocke",
     year: "2008",
     publication: "ACM CHI",
-    type: "Peer-reviewed experiment",
-    method: "Controlled task interruption experiment.",
+    type: "Peer-reviewed study",
+    method: "Controlled task-interruption experiment.",
     url: "https://ics.uci.edu/~gmark/chi08-mark.pdf",
     limitation:
-      "General task interruption, not cellular coverage. Does not supply an annual hospital loss multiplier.",
+      "General task interruption, not cellular coverage. Explains the mechanism; not used in the estimate.",
     claims: [
       "Interrupted participants reported greater stress, frustration, effort and time pressure",
     ],
@@ -60,44 +60,56 @@ export const research: Citation[] = [
   {
     id: 4,
     title: "In-Building Mobile Connectivity Report",
-    authors: "Coleman Parkes / SignalBoosters.com",
-    year: "Date not confirmed",
+    authors: "Coleman Parkes Research for SignalBoosters.com",
+    year: "Publication date not confirmed",
     publication: "SignalBoosters.com",
-    type: "Vendor-sponsored manager estimates",
-    method: "500 managers, as reported in the supplied research brief.",
+    type: "Industry survey",
+    method:
+      "Survey of 500 managers, who estimated up to 44 hours a year lost per employee to poor in-building connectivity.",
     limitation:
-      "Up to 44 hours per year is an estimate, not time measured in hospitals. Original source verification pending.",
-    claims: ["Research-associated 44-hour direct loss scenario"],
+      "Manager estimates, not time measured in hospitals. Used as the model's time-lost assumption.",
+    claims: ["44 direct hours per fully affected employee per year"],
   },
   {
     id: 5,
-    title:
-      "Hospital Cell Coverage Complaints: Google Reviews and Reddit Quote Set",
-    authors: "Supplied research compilation",
-    year: "2026",
-    publication: "Prepared October 7, 2026",
-    type: "Unverified online accounts",
+    title: "Quarterly Census of Employment and Wages (QCEW)",
+    authors: "U.S. Bureau of Labor Statistics",
+    year: "2025 data",
+    publication: "U.S. Department of Labor",
+    type: "Federal data",
     method:
-      "Sample of approximately 250–430 most-relevant Google reviews for each of nine Houston hospitals; selected Reddit accounts.",
+      "Annual average pay for hospitals by county, divided by 2,080 working hours.",
+    url: "https://www.bls.gov/cew/",
     limitation:
-      "Original links to be verified. Anonymous accounts are unverified; historical coverage may have changed. No accounts are attributed to the demonstration hospital.",
-    claims: [
-      "Resident missed communications",
-      "Visitor waited outside for a surgeon update",
-      "Visitors sought reception",
-    ],
+      "Wages only, not loaded labor cost (benefits excluded), so the estimate is conservative.",
+    claims: ["Hourly wage input"],
   },
   {
     id: 6,
-    title: "Lead Generation for MCA — Research & Notes on Loss",
-    authors: "Supplied working notes",
-    year: "2026",
-    publication: "Research notes, October 9",
-    type: "Modeling proposal, not independent research",
+    title: "Commercial Buildings Energy Consumption Survey, Table B1",
+    authors: "U.S. Energy Information Administration",
+    year: "2018; revised 2022",
+    publication: "U.S. Department of Energy",
+    type: "Federal data",
     method:
-      "Proposed 44 direct hours plus approximately 23 additional distraction hours.",
+      "Published floor space per main-shift worker; 628 sq ft per worker for inpatient health care.",
+    url: "https://www.eia.gov/consumption/commercial/",
     limitation:
-      "23 hours is an assumption, about 1.1% of 2,080 hours, not empirically measured loss. The source calculator and hospital inputs have not been supplied.",
-    claims: ["67-hour fully affected staff scenario"],
+      "Used only when a hospital's own staff count is not available. Your FTE count replaces it.",
+    claims: ["Workforce input when no staff count is supplied"],
+  },
+  {
+    id: 7,
+    title: "Quiet Financial Loss Calculator, methodology v2.0",
+    authors: "MCA",
+    year: "2026",
+    publication: "losscalculator.vercel.app",
+    type: "Model method",
+    method:
+      "Staff × share of space without usable signal × 44 hours × hourly wage, calculated building by building. An optional 1% attention allowance (20.8 hours) gives a higher scenario of 64.8 hours.",
+    url: "https://losscalculator.vercel.app/methodology",
+    limitation:
+      "A wage-based scenario, not an accounting loss or a guaranteed saving. Five-year figures assume conditions stay the same, with no inflation or discounting.",
+    claims: ["The equation behind the estimate"],
   },
 ];

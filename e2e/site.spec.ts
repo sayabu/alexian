@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-const routes = ["/", "/human-cost", "/science", "/methodology", "/why-mca"];
+const routes = ["/", "/evidence", "/why-mca"];
 for (const route of routes)
   test(`route ${route} has accessible structure and fits viewport`, async ({
     page,
@@ -19,28 +19,35 @@ for (const route of routes)
       ),
     ).toBe(true);
     expect(errors).toEqual([]);
-    if (route !== "/why-mca" && route !== "/") {
+    if (route !== "/why-mca") {
       for (const href of await page
         .locator("sup a")
         .evaluateAll((links) => links.map((a) => a.getAttribute("href")!))) {
-        await expect(page.locator(href)).toHaveCount(1);
+        if (href.startsWith("#"))
+          await expect(page.locator(href)).toHaveCount(1);
+        else expect(href).toMatch(/^\/evidence#source-\d$/);
       }
     }
   });
-test("estimate dialog, baseline and keyboard dismissal", async ({ page }) => {
+test("five-section briefing shows the estimate and its inputs", async ({
+  page,
+}) => {
   await page.goto("/");
-  await expect(page.locator("main>section")).toHaveCount(10);
-  await page.getByRole("button", { name: "Explore Your Estimate" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.getByRole("dialog")).toContainText("$2,853,494");
-  await expect(
-    page.getByRole("button", { name: /Adjust scenario/ }),
-  ).toBeDisabled();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Explore Your Estimate" }),
-  ).toBeFocused();
+  await expect(page.locator("main>section")).toHaveCount(5);
+  await expect(page.locator("#briefing")).toContainText("$2.9M");
+  await expect(page.locator("#the-number")).toContainText("$2,853,494");
+  await expect(page.locator("#the-number")).toContainText("$14,267,469");
+  await expect(page.locator("#the-number")).toContainText(
+    "How to read this number.",
+  );
+  await expect(page.locator("#survey")).toContainText("one week");
+  await expect(page.locator("main")).not.toContainText(/demonstration/i);
+});
+test("old research routes redirect to evidence", async ({ page }) => {
+  for (const route of ["/science", "/methodology", "/human-cost"]) {
+    await page.goto(route);
+    await expect(page).toHaveURL(/\/evidence$/);
+  }
 });
 test("contact remains honest and server rejects unconfigured delivery", async ({
   page,
@@ -48,7 +55,7 @@ test("contact remains honest and server rejects unconfigured delivery", async ({
 }) => {
   await page.goto("/#contact");
   await expect(
-    page.getByRole("button", { name: /Request delivery not configured/ }),
+    page.getByRole("button", { name: /Online requests not yet available/ }),
   ).toBeDisabled();
   const result = await request.post("/api/contact", {
     data: {
@@ -68,9 +75,9 @@ test("navigation and research notes", async ({ page }) => {
   if (await menu.isVisible()) await menu.click();
   await page
     .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "The Science" })
+    .getByRole("link", { name: "Evidence & Method" })
     .click();
-  await expect(page).toHaveURL(/science/);
+  await expect(page).toHaveURL(/evidence/);
   await page.locator("#source-2 summary").click();
   await expect(page.locator("#source-2 a")).toBeVisible();
 });

@@ -4,7 +4,9 @@ Build an honest, personalized hospital executive briefing that leads to a signal
 
 ## Structure
 
-Exactly five content routes: / (ten narrative sections), /human-cost, /science, /methodology, /why-mca. API and metadata routes are infrastructure.
+Three content routes: / (five sections: hero with the estimate, how the loss happens, where the number comes from, the signal survey, request form), /evidence (merged science and method), /why-mca. /science, /methodology and /human-cost redirect to /evidence. API and metadata routes are infrastructure.
+
+Goal of every page: the reader understands the hidden cost of poor coverage and requests a signal survey. Keep copy short. State the estimate's limits once, in one caveat block, plus source notes; do not repeat caveats in every section. Never show internal build notes ("supplied", "project brief", "pending", "awaiting", "demonstration") on the homepage or evidence page.
 
 ## Design
 
@@ -12,7 +14,7 @@ Signal theme: white ground, Merriweather headlines, Source Sans 3 body, yellow #
 
 ## Integrity
 
-Never invent hospital inputs, quotations, credentials, outcomes or backend success. Baseline is a supplied modeled estimate. Separate evidence from assumptions. Existing calculator is the sole eventual model source; keep scenario calculation disabled until provided. Unknown hospital data stays unknown. No patient information in forms or analytics.
+Never invent hospital inputs, quotations, credentials, outcomes or backend success. Baseline is a supplied modeled estimate. Separate evidence from assumptions. The model is the Quiet Financial Loss Calculator (losscalculator.vercel.app, methodology v2.0): staff × uncovered share × 44 hours × BLS hourly wage (wages only, not loaded cost). Keep site numbers consistent with it; do not invent the campus inputs behind the baseline. Unknown hospital data stays unknown. No patient information in forms or analytics.
 
 ## Engineering
 

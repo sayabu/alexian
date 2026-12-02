@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Start with the Signal | MCA Healthcare",
     description:
-      "A personalized, research-supported hospital executive briefing.",
+      "A hospital executive briefing on the hidden cost of poor cellular coverage.",
   },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -56,7 +56,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="footer-bottom">
-            <span>© 2026 MCA · Demonstration briefing</span>
+            <span>© 2026 MCA</span>
             <span>Modeled estimates. Measured next steps.</span>
           </div>
         </footer>

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Clock3, FileText, ScanLine, UserRound } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { hospital, money } from "@/data/hospital";
 import { CTA, ContactForm } from "@/components/interactive";
 import {
@@ -49,29 +49,6 @@ const paths = [
   {
     title: "Combine solutions",
     text: "Match approaches to different buildings, spaces and carrier requirements.",
-  },
-];
-
-const survey = [
-  {
-    icon: UserRound,
-    title: "Who",
-    text: "One MCA technician walks your campus with a signal scanner.",
-  },
-  {
-    icon: Clock3,
-    title: "How long",
-    text: "About one week, from data collection to finished report.",
-  },
-  {
-    icon: ScanLine,
-    title: "What you get",
-    text: "Heat maps showing where signal is strong and where it is weak.",
-  },
-  {
-    icon: FileText,
-    title: "Cost",
-    text: "Affordable. Pricing on request.",
   },
 ];
 
@@ -220,32 +197,10 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="process-band" id="survey">
-        <div className="wrap section">
-          <SectionLabel number="04">THE SIGNAL SURVEY</SectionLabel>
-          <h2>
-            One week.
-            <br />A map of your signal.
-          </h2>
-          <div className="process-grid">
-            {survey.map((s) => (
-              <article key={s.title}>
-                <div>
-                  <s.icon size={30} />
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
-          </div>
-          <TextLink href="/why-mca">Meet the people behind the survey</TextLink>
-        </div>
-      </section>
-
       <section className="contact-band" id="contact">
         <div className="wrap section contact-grid">
           <div>
-            <SectionLabel number="05">
+            <SectionLabel number="04">
               FIND OUT WHAT YOUR SIGNAL IS REALLY DOING
             </SectionLabel>
             <h2>

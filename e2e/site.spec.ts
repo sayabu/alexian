@@ -44,6 +44,8 @@ test("six-section briefing shows the estimate and its inputs", async ({
   await expect(page.locator("#briefing")).toContainText(
     "800 Biesterfield Rd, Elk Grove Village, IL 60007",
   );
+  await expect(page.locator("#contact h2")).toHaveText("Request a Signal Survey");
+  await expect(page.locator("#contact h3")).toHaveCount(0);
   await expect(page.locator("#technical-paths")).toContainText(
     "decide with confidence before committing to equipment",
   );

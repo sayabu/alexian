@@ -245,21 +245,24 @@ export default function Home() {
       <section className="contact-band" id="contact">
         <div className="wrap section contact-grid">
           <div>
-            <SectionLabel number="05">REQUEST A SIGNAL SURVEY</SectionLabel>
+            <SectionLabel number="05">
+              FIND OUT WHAT YOUR SIGNAL IS REALLY DOING
+            </SectionLabel>
             <h2>
-              Find out what
+              Request a{" "}
               <br />
-              your signal is
-              <br />
-              <em>really doing.</em>
+              <em>Signal Survey</em>
             </h2>
             <p>
               Before investing in a solution, measure the problem. Tell us how
               to reach you and we’ll arrange the survey.
             </p>
+            <p>
+              The survey may show your existing system only needs tuning, and
+              we recommend equipment only if the measurements call for it.
+            </p>
           </div>
           <div>
-            <h3>Request a signal survey.</h3>
             <ContactForm
               configured={Boolean(process.env.CONTACT_WEBHOOK_URL)}
             />

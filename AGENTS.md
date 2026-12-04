@@ -4,7 +4,7 @@ Build an honest, personalized hospital executive briefing that leads to a signal
 
 ## Structure
 
-Three content routes: / (six sections: hero with the estimate and hospital address, how the loss happens, where the number comes from, the right path depends on the evidence, the signal survey, request form), /evidence (merged science and method), /why-mca. /science, /methodology and /human-cost redirect to /evidence. API and metadata routes are infrastructure.
+Three content routes: / (five sections: hero with the estimate and hospital address, how the loss happens, where the number comes from, the right path depends on the evidence, request form (with the survey request)), /evidence (merged science and method), /why-mca. /science, /methodology and /human-cost redirect to /evidence. API and metadata routes are infrastructure.
 
 Goal of every page: the reader understands the hidden cost of poor coverage and requests a signal survey. Keep copy short. State the estimate's limits once, in one caveat block, plus source notes; do not repeat caveats in every section. Never show internal build notes ("supplied", "project brief", "pending", "awaiting", "demonstration") on the homepage or evidence page.
 

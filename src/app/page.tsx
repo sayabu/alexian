@@ -33,6 +33,25 @@ const moments = [
   },
 ];
 
+const paths = [
+  {
+    title: "Optimize",
+    text: "Improve the performance of an existing system where the findings support it.",
+  },
+  {
+    title: "Modernize selectively",
+    text: "Update the elements that need attention and retain what still works.",
+  },
+  {
+    title: "Replace when justified",
+    text: "Consider replacement when measured needs and system limitations warrant it.",
+  },
+  {
+    title: "Combine solutions",
+    text: "Match approaches to different buildings, spaces and carrier requirements.",
+  },
+];
+
 const survey = [
   {
     icon: UserRound,
@@ -71,6 +90,9 @@ export default function Home() {
           <h1>
             Ascension <span>Alexian Brothers</span>
           </h1>
+          <p className="hero-address">
+            {hospital.name} · {hospital.address}
+          </p>
           <Placeholder id="hospital-hero" />
         </div>
         <div className="hero-grid campus-intro">
@@ -165,9 +187,42 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section wrap" id="technical-paths">
+        <SectionLabel number="03">
+          THE RIGHT PATH DEPENDS ON THE EVIDENCE
+        </SectionLabel>
+        <div className="section-heading">
+          <h2>
+            Aging doesn’t always
+            <br />
+            mean replacing.
+          </h2>
+          <p>
+            An existing distributed antenna system (DAS) may have useful life
+            left. Site evidence should determine the next step.
+          </p>
+        </div>
+        <div className="option-grid">
+          {paths.map((p, i) => (
+            <article key={p.title}>
+              <span className="option-number">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="path-summary">
+          We measure your coverage, diagnose the gaps, model the cost and only
+          then recommend a solution, so you can decide with confidence before
+          committing to equipment.
+        </p>
+      </section>
+
       <section className="process-band" id="survey">
         <div className="wrap section">
-          <SectionLabel number="03">THE SIGNAL SURVEY</SectionLabel>
+          <SectionLabel number="04">THE SIGNAL SURVEY</SectionLabel>
           <h2>
             One week.
             <br />A map of your signal.
@@ -183,11 +238,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="process-note">
-            Measure, diagnose, model, then recommend. The survey may show your
-            existing system only needs tuning. We recommend equipment only if
-            the measurements call for it.
-          </p>
           <TextLink href="/why-mca">Meet the people behind the survey</TextLink>
         </div>
       </section>
@@ -195,7 +245,7 @@ export default function Home() {
       <section className="contact-band" id="contact">
         <div className="wrap section contact-grid">
           <div>
-            <SectionLabel number="04">REQUEST A SIGNAL SURVEY</SectionLabel>
+            <SectionLabel number="05">REQUEST A SIGNAL SURVEY</SectionLabel>
             <h2>
               Find out what
               <br />

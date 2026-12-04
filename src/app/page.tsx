@@ -76,7 +76,7 @@ export default function Home() {
           <h2>
             The signal is missing.
             <br />
-            <em>The cost isn’t.</em>
+            <em>The loss isn’t.</em>
           </h2>
           <div>
             <p className="hero-copy">
@@ -204,7 +204,7 @@ export default function Home() {
               FIND OUT WHAT YOUR SIGNAL IS REALLY DOING
             </SectionLabel>
             <h2>
-              Request a{" "}
+              Request a low-cost{" "}
               <br />
               <em>Signal Survey</em>
             </h2>
@@ -215,6 +215,11 @@ export default function Home() {
             <p>
               The survey may show your existing system only needs tuning, and
               we recommend equipment only if the measurements call for it.
+            </p>
+            <p className="survey-details">
+              One MCA technician walks your campus with a signal scanner. In
+              about a week you receive heat maps showing where signal is strong
+              and where it is weak. Pricing on request.
             </p>
           </div>
           <div>

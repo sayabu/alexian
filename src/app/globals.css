@@ -1676,3 +1676,192 @@ li {
 .story-grid .approved-image.compact img { object-fit: contain; }
 .account .approved-image { max-width: 100%; }
 .account .approved-image img { object-fit: contain; }
+
+/* Streamlined briefing: equation, caveat, survey, evidence table */
+.campus-intro .hero-copy {
+  margin-bottom: 4px;
+}
+.hero-figure {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(52px, 6vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.hero-figure span {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0;
+  margin-top: 6px;
+}
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+.equation-inputs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.15fr);
+  gap: 14px;
+  margin-top: 40px;
+}
+.equation-inputs > div {
+  position: relative;
+  background: white;
+  padding: 22px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.equation-inputs > div.measured {
+  background: var(--ink);
+  color: white;
+}
+.equation-inputs > div.measured p {
+  color: #e6e6e6;
+}
+.equation-inputs .tag {
+  align-self: flex-start;
+}
+.equation-inputs > div.measured .tag,
+.finance-band .equation-inputs > div.measured .tag {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.equation-inputs strong {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.2;
+}
+.equation-inputs p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.equation-inputs b {
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 26px;
+  z-index: 1;
+  background: var(--yellow);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+.equation-inputs > div.equation-total {
+  background: transparent;
+  border-top: 2px solid var(--ink);
+  justify-content: center;
+}
+.equation-total strong {
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.support .equation-inputs {
+  background: var(--yellow);
+  padding: 20px;
+}
+.support .equation-inputs > div {
+  border: 0;
+}
+.five-year-line {
+  margin-top: 22px;
+  font-size: 17px;
+}
+.caveat {
+  margin-top: 30px;
+  border-left: 4px solid var(--ink);
+  padding: 4px 0 4px 20px;
+  max-width: 820px;
+}
+.caveat strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.caveat p {
+  font-size: 16px;
+}
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  margin-top: 30px;
+}
+.process-band .text-link {
+  margin-top: 30px;
+}
+.source-table {
+  border-top: 2px solid var(--ink);
+  margin: 30px 0;
+}
+.source-table > div {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr auto;
+  gap: 24px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.source-table .source-head {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 0;
+}
+.source-table p {
+  font-size: 16px;
+}
+.science-grid h3 {
+  font-size: 24px;
+  margin-top: 18px;
+}
+.science-grid .tag {
+  margin-top: auto;
+  align-self: flex-start;
+  background: white;
+}
+.science-grid p {
+  margin-bottom: 18px;
+}
+.support .section > .lead {
+  max-width: 760px;
+  margin: 12px 0 30px;
+}
+@media (max-width: 1150px) {
+  .equation-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .equation-inputs > div.equation-total {
+    grid-column: 1 / -1;
+  }
+  .equation-inputs b {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .equation-inputs {
+    grid-template-columns: 1fr;
+  }
+  .source-table > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .source-table .source-head {
+    display: none;
+  }
+  .source-table .tag {
+    justify-self: start;
+  }
+}

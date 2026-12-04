@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X, ArrowRight } from "lucide-react";
-import { hospital, money } from "@/data/hospital";
+import { hospital } from "@/data/hospital";
 import { track } from "@/lib/analytics";
 import { validateContact } from "@/lib/contact";
 import {nav} from "@/data/navigation";
@@ -47,105 +47,22 @@ export function Header() {
     </header>
   );
 }
-export function CTA({
-  secondary = false,
-  small = false,
-}: {
-  secondary?: boolean;
-  small?: boolean;
-}) {
+export function CTA({ small = false }: { small?: boolean }) {
   return (
     <Link
-      onClick={() => {
-        track(secondary ? "secondary_cta" : "primary_cta");
-        window.dispatchEvent(
-          new CustomEvent("mca:contact-intent", {
-            detail: secondary ? "discussion" : "assessment",
-          }),
-        );
-      }}
-      className={`button ${secondary ? "secondary" : ""} ${small ? "small" : ""}`}
-      href={`/?intent=${secondary ? "discussion" : "assessment"}#contact`}
+      onClick={() => track("primary_cta")}
+      className={`button ${small ? "small" : ""}`}
+      href="/#contact"
     >
-      {secondary ? "Review the Findings with MCA" : "Start with the Signal"}
+      Request a Signal Survey
       <ArrowUpRight size={18} />
     </Link>
-  );
-}
-export function Calculator() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  return (
-    <>
-      <button
-        className="button secondary"
-        onClick={() => {
-          track("calculator_opened");
-          dialog.current?.showModal();
-        }}
-      >
-        Explore Your Estimate <ArrowUpRight size={18} />
-      </button>
-      <dialog ref={dialog} aria-labelledby="calculator-title">
-        <button
-          className="close"
-          aria-label="Close estimate"
-          onClick={() => dialog.current?.close()}
-        >
-          <X />
-        </button>
-        <span className="tag">SUPPLIED BASELINE</span>
-        <h2 id="calculator-title">
-          A starting point.
-          <br />
-          Not a verdict.
-        </h2>
-        <div className="dialog-value">{money(hospital.finance.annual)}</div>
-        <p>
-          Modeled annual workforce value. Five-year cumulative nominal estimate:{" "}
-          {money(hospital.finance.fiveYear)}.
-        </p>
-        <p>
-          The original calculator and its inputs have not yet been provided.
-          Scenario adjustments are unavailable until that model is connected.
-        </p>
-        <button disabled className="button">
-          Adjust scenario — not connected
-        </button>
-        <p>
-          <Link href="/methodology" onClick={() => dialog.current?.close()}>
-            See assumptions and limitations →
-          </Link>
-        </p>
-        <button className="text-link" onClick={() => track("calculator_reset")}>
-          Reset to supplied baseline
-        </button>
-      </dialog>
-    </>
   );
 }
 export function ContactForm({ configured }: { configured: boolean }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
-  const [intent, setIntent] = useState("assessment");
   const started = useRef(false);
-  useEffect(() => {
-    const sync = () =>
-      setIntent(
-        new URLSearchParams(window.location.search).get("intent") ===
-          "discussion"
-          ? "discussion"
-          : "assessment",
-      );
-    const select = (event: Event) =>
-      setIntent((event as CustomEvent<string>).detail);
-    sync();
-    window.addEventListener("hashchange", sync);
-    window.addEventListener("mca:contact-intent", select);
-    return () => {
-      window.removeEventListener("hashchange", sync);
-      window.removeEventListener("mca:contact-intent", select);
-    };
-  }, []);
   return (
     <form
       onFocus={() => {
@@ -182,17 +99,7 @@ export function ContactForm({ configured }: { configured: boolean }) {
         }
       }}
     >
-      <label>
-        I’d like to
-        <select
-          name="intent"
-          value={intent}
-          onChange={(e) => setIntent(e.target.value)}
-        >
-          <option value="assessment">Discuss a signal assessment</option>
-          <option value="discussion">Review the findings with MCA</option>
-        </select>
-      </label>
+      <input type="hidden" name="intent" value="assessment" />
       <div className="form-row">
         <label>
           Your name
@@ -239,14 +146,14 @@ export function ContactForm({ configured }: { configured: boolean }) {
       <p className="form-note">
         {configured
           ? "We use these details to respond to your request. Please do not include patient information."
-          : "Preview mode: contact delivery is not connected. No request will be sent. Please do not enter personal or patient information."}
+          : "Online requests are not connected yet, so this form cannot send. Please contact your MCA representative directly."}
       </p>
       <button className="button" disabled={!configured || busy}>
         {busy
           ? "Sending…"
           : configured
             ? "Send request"
-            : "Request delivery not configured"}
+            : "Online requests not yet available"}
         <ArrowRight size={18} />
       </button>
       <p role="status" aria-live="polite">

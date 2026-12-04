@@ -6,7 +6,7 @@ afterEach(cleanup);
 it("disables unconfigured lead delivery visibly", () => {
   render(<ContactForm configured={false} />);
   expect(
-    screen.getByRole("button", { name: /not configured/i }),
+    screen.getByRole("button", { name: /not yet available/i }),
   ).toBeDisabled();
-  expect(screen.getByText(/No request will be sent/)).toBeInTheDocument();
+  expect(screen.getByText(/this form cannot send/)).toBeInTheDocument();
 });

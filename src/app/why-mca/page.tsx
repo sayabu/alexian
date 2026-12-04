@@ -72,7 +72,7 @@ export default function Why() {
             attributable quotes are awaiting supply. No placeholder customer
             names, logos, results or testimonials are presented.
           </p>
-          <TextLink href="/#process">
+          <TextLink href="/#survey">
             See the measurement-first process
           </TextLink>
         </div>

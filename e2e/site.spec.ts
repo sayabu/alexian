@@ -29,11 +29,11 @@ for (const route of routes)
       }
     }
   });
-test("five-section briefing shows the estimate and its inputs", async ({
+test("six-section briefing shows the estimate and its inputs", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator("main>section")).toHaveCount(5);
+  await expect(page.locator("main>section")).toHaveCount(6);
   await expect(page.locator("#briefing")).toContainText("$2.9M");
   await expect(page.locator("#the-number")).toContainText("$2,853,494");
   await expect(page.locator("#the-number")).toContainText("$14,267,469");
@@ -41,6 +41,12 @@ test("five-section briefing shows the estimate and its inputs", async ({
     "How to read this number.",
   );
   await expect(page.locator("#survey")).toContainText("one week");
+  await expect(page.locator("#briefing")).toContainText(
+    "800 Biesterfield Rd, Elk Grove Village, IL 60007",
+  );
+  await expect(page.locator("#technical-paths")).toContainText(
+    "decide with confidence before committing to equipment",
+  );
   await expect(page.locator("main")).not.toContainText(/demonstration/i);
 });
 test("old research routes redirect to evidence", async ({ page }) => {

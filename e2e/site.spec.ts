@@ -34,9 +34,9 @@ test("five-section briefing shows the estimate and its inputs", async ({
 }) => {
   await page.goto("/");
   await expect(page.locator("main>section")).toHaveCount(5);
-  await expect(page.locator("#briefing")).toContainText("$2.9M");
-  await expect(page.locator("#the-number")).toContainText("$2,853,494");
-  await expect(page.locator("#the-number")).toContainText("$14,267,469");
+  await expect(page.locator("#briefing")).toContainText("$3.6M");
+  await expect(page.locator("#the-number")).toContainText("$3,552,189");
+  await expect(page.locator("#the-number")).toContainText("$17,760,944");
   await expect(page.locator("#the-number")).toContainText(
     "How to read this number.",
   );
@@ -113,4 +113,13 @@ test("why MCA shows the company profile", async ({ page }) => {
       .poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth))
       .toBeGreaterThan(0);
   }
+});
+test("evidence page shows the Alexian calculation", async ({ page }) => {
+  await page.goto("/evidence");
+  const calc = page.locator("#calculation");
+  for (const t of ["1,752", "100%", "44 hrs", "$46.09", "$3,552,189", "$17,760,944"])
+    await expect(calc).toContainText(t);
+  await expect(page.locator("#conservative")).toContainText("$5,231,405");
+  await expect(page.locator("#voices figure")).toHaveCount(3);
+  await expect(page.locator("main")).not.toContainText(/not confirmed|secondary summaries/);
 });

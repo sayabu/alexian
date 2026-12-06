@@ -17,8 +17,8 @@ afterEach(() => {
 });
 describe("Finance source boundary", () => {
   it("preserves exact supplied five-year figure", () => {
-    expect(baseline.annual).toBe(2853494);
-    expect(baseline.fiveYear).toBe(14267469);
+    expect(baseline.annual).toBe(3552189);
+    expect(baseline.fiveYear).toBe(17760944);
   });
   it("does not fabricate scenario calculations", async () => {
     await expect(

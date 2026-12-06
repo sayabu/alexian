@@ -13,6 +13,16 @@ export interface Hospital {
   finance: {
     annual: number;
     fiveYear: number;
+    withAllowance: number;
+    inputs: {
+      squareFeet: number;
+      staff: number;
+      uncoveredShare: number;
+      hours: number;
+      hourlyWage: number;
+      annualPay: number;
+      wageArea: string;
+    };
     date: string | null;
     modelVersion: string | null;
     assumptionsRef: string;
@@ -34,14 +44,25 @@ export const hospital: Hospital = {
   dasStatus: null,
   coverageIssues: [],
   finance: {
-    annual: 2853494,
-    fiveYear: 14267469,
-    date: null,
-    modelVersion: null,
+    annual: 3552189,
+    fiveYear: 17760944,
+    withAllowance: 5231405,
+    // Quiet Financial Loss Calculator run for 800 Biesterfield Rd, Dec 6, 2026.
+    inputs: {
+      squareFeet: 1100000,
+      staff: 1751.59235669,
+      uncoveredShare: 1,
+      hours: 44,
+      hourlyWage: 46.0904,
+      annualPay: 95868,
+      wageArea: "Cook County",
+    },
+    date: "2026-12-06",
+    modelVersion: "2.0",
     assumptionsRef: "/methodology",
     quality: "supplied",
   },
-  sources: ["MCA Healthcare Master Prompt, October 9, 2026"],
+  sources: ["Quiet Financial Loss Calculator, losscalculator.vercel.app, run December 6, 2026"],
   allowedCases: [],
   indexable: false,
 };

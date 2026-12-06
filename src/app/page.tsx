@@ -80,14 +80,14 @@ export default function Home() {
           </h2>
           <div>
             <p className="hero-copy">
-              Poor cellular coverage could be costing this campus about
+              Poor cellular coverage could be costing this campus up to
             </p>
             <p className="hero-figure">
               {annual}
               <span>a year in staff time</span>
             </p>
             <p className="hero-sub">
-              A modeled estimate. A signal survey tells you the real figure.
+              A modeled estimate that assumes no usable signal anywhere on campus. A signal survey tells you the real figure.
             </p>
             <CTA />
             <a href="#the-number" className="hero-jump">

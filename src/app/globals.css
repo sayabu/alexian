@@ -1942,3 +1942,22 @@ li {
 @media(max-width:1000px){.mca-stats{grid-template-columns:repeat(2,1fr)}.framework-grid{grid-template-columns:1fr 1fr}.hospital-grid{grid-template-columns:1fr 1fr}.dash-body{grid-template-columns:1fr}}
 @media(max-width:760px){.case-grid,.mobile-reporting,.why-close{grid-template-columns:1fr}.contact-card{grid-row:auto}.dash-overview{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.framework-grid,.hospital-grid,.mobile-reporting ul{grid-template-columns:1fr}.dash-donuts{grid-template-columns:1fr 1fr}.dashboard-visual{padding:20px 16px}.case-grid article>div{padding:22px 20px 26px}}
+/* Evidence page: Alexian calculation, conservative list, voices */
+.calc-table{border-top:2px solid var(--ink);margin:30px 0}
+.calc-table>div{display:grid;grid-template-columns:1fr .7fr 2.2fr auto;gap:24px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.calc-table .calc-head{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:10px 0}
+.calc-table p{font-size:16px;margin:0}
+.calc-table .tag{justify-self:start;align-self:start}
+.calc-value{font-family:var(--serif);font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.calc-table>div.measured{background:#eef8fe;margin:0 -14px;padding:18px 14px}
+.calc-table .calc-total{background:var(--ink);color:#fff;margin:0 -14px;padding:22px 14px;border-bottom:0}
+.calc-table .calc-total .calc-value{color:var(--yellow);font-size:30px}
+.calc-table .calc-total p{color:#ddd}
+.conservative-list{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.conservative-list li{border-top:2px solid var(--ink);padding-top:14px;font-size:16px}
+.conservative-list strong{display:block;font-family:var(--serif);font-size:22px;margin-bottom:8px}
+.voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.voice-grid figure{margin:0;background:#f4f2eb;border-top:5px solid var(--orange);padding:26px 26px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.voice-grid blockquote{margin:0;font-family:var(--serif);font-size:19px;line-height:1.45}
+.voice-grid figcaption{font-size:14px;color:var(--muted);font-weight:600}
+@media(max-width:900px){.calc-table>div{grid-template-columns:1fr auto}.calc-table>div p{grid-column:1/-1}.calc-table .calc-head{display:none}.conservative-list,.voice-grid{grid-template-columns:1fr}}

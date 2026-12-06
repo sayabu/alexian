@@ -20,7 +20,7 @@ export const research: Citation[] = [
     type: "Industry survey",
     method: "2,000 UK hybrid workers; April–May 2024; self-reported responses.",
     limitation:
-      "Figures as reported in secondary summaries. A UK office sample, not a US hospital sample, and it does not establish cause. Not used in the estimate.",
+      "UK office workers; explains the behavior, not used in the estimate.",
     claims: [
       "60% reported leaving the building to make a call",
       "72% reported increased stress",
@@ -37,7 +37,7 @@ export const research: Citation[] = [
       "40 iPhone users; US study; word-search tasks with and without access to a ringing phone.",
     url: "https://academic.oup.com/jcmc/article/20/2/119/4067530",
     limitation:
-      "Short laboratory task, not a study of hospital dead zones. Explains the mechanism; not used in the estimate.",
+      "Laboratory study; explains the mechanism, not used in the estimate.",
     claims: [
       "Being unable to answer a ringing phone was associated with greater anxiety and lower task performance",
     ],
@@ -52,7 +52,7 @@ export const research: Citation[] = [
     method: "Controlled task-interruption experiment.",
     url: "https://ics.uci.edu/~gmark/chi08-mark.pdf",
     limitation:
-      "General task interruption, not cellular coverage. Explains the mechanism; not used in the estimate.",
+      "Laboratory study; explains the mechanism, not used in the estimate.",
     claims: [
       "Interrupted participants reported greater stress, frustration, effort and time pressure",
     ],
@@ -61,13 +61,13 @@ export const research: Citation[] = [
     id: 4,
     title: "In-Building Mobile Connectivity Report",
     authors: "Coleman Parkes Research for SignalBoosters.com",
-    year: "Publication date not confirmed",
+    year: "2019",
     publication: "SignalBoosters.com",
     type: "Industry survey",
     method:
-      "Survey of 500 managers, who estimated up to 44 hours a year lost per employee to poor in-building connectivity.",
-    limitation:
-      "Manager estimates, not time measured in hospitals. Used as the model's time-lost assumption.",
+      "500 managers across five sectors, including healthcare, reported that the average US employee loses up to 44 hours a year to poor cellular coverage.",
+    url: "https://www.signalboosters.com/resources/whitepapers/in-building-mobile-connectivity-report/",
+    limitation: "Manager estimates; used as the model’s time-lost input.",
     claims: ["44 direct hours per fully affected employee per year"],
   },
   {
@@ -81,7 +81,7 @@ export const research: Citation[] = [
       "Annual average pay for hospitals by county, divided by 2,080 working hours.",
     url: "https://www.bls.gov/cew/",
     limitation:
-      "Wages only, not loaded labor cost (benefits excluded), so the estimate is conservative.",
+      "Wages only; benefits are not included.",
     claims: ["Hourly wage input"],
   },
   {
@@ -95,7 +95,7 @@ export const research: Citation[] = [
       "Published floor space per main-shift worker; 628 sq ft per worker for inpatient health care.",
     url: "https://www.eia.gov/consumption/commercial/",
     limitation:
-      "Used only when a hospital's own staff count is not available. Your FTE count replaces it.",
+      "Used when the hospital’s own staff count is not available.",
     claims: ["Workforce input when no staff count is supplied"],
   },
   {
@@ -109,7 +109,20 @@ export const research: Citation[] = [
       "Staff × share of space without usable signal × 44 hours × hourly wage, calculated building by building. An optional 1% attention allowance (20.8 hours) gives a higher scenario of 64.8 hours.",
     url: "https://losscalculator.vercel.app/methodology",
     limitation:
-      "A wage-based scenario, not an accounting loss or a guaranteed saving. Five-year figures assume conditions stay the same, with no inflation or discounting.",
+      "Five-year figures assume conditions stay the same, with no inflation or discounting.",
     claims: ["The equation behind the estimate"],
+  },
+  {
+    id: 8,
+    title: "Hospital occupancy under building codes",
+    authors: "MCA analysis of IBC and ASHRAE 90.1 occupant load factors",
+    year: "2025",
+    publication: "Loss (in $) from Dead Coverage Zones",
+    type: "Building standards",
+    method:
+      "Occupant load factors from the International Building Code and ASHRAE 90.1 give 3,800 to 6,200 occupants per million square feet of hospital space.",
+    limitation:
+      "Counts all occupants, not only staff; shown for comparison, not used in the estimate.",
+    claims: ["Building codes assume far more people than the staffing benchmark"],
   },
 ];

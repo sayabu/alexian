@@ -173,10 +173,11 @@ export function Caveat() {
     <div className="caveat">
       <strong>How to read this number.</strong>
       <p>
-        It is a model, not a measurement. Staffing and wages come from federal
-        data. The 44 hours a year is a published industry estimate, not a
-        figure measured at this campus. The coverage level is a scenario. A
-        signal survey replaces that scenario with measurements.
+        It is a model, not a measurement, and it assumes no usable signal
+        anywhere on campus, so it is the top of the range. Staffing and wages
+        come from federal data. The 44 hours a year is a published industry
+        estimate, not a figure measured at this campus. A signal survey
+        measures your real coverage and replaces the scenario.
       </p>
     </div>
   );

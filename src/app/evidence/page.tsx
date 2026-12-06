@@ -1,42 +1,53 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { hospital, money } from "@/data/hospital";
+import { voices } from "@/data/voices";
 import { CTA } from "@/components/interactive";
-import {
-  Caveat,
-  Equation,
-  Ref,
-  SectionLabel,
-  Sources,
-  TextLink,
-} from "@/components/ui";
+import { Caveat, Ref, SectionLabel, Sources, TextLink } from "@/components/ui";
 export const metadata: Metadata = { title: "Evidence & Method" };
 
-const inputs: [string, string, string, number | null][] = [
-  [
-    "Staff on campus",
-    "Your own FTE count. If none is given, the federal benchmark of 628 sq ft of hospital space per worker.",
-    "Federal data",
-    6,
-  ],
-  [
-    "Hourly wage",
-    "Average annual pay for hospitals in your county, divided by 2,080 hours. Wages only, without benefits, so the estimate stays conservative.",
-    "Federal data",
-    5,
-  ],
-  [
-    "Hours lost a year",
-    "44 hours per fully affected employee, from a survey of 500 managers.",
-    "Industry survey",
-    4,
-  ],
-  [
-    "Share without usable signal",
-    "Calculated building by building. Today it is a scenario; the signal survey replaces it with measurements.",
-    "Survey measures this",
-    null,
-  ],
+const f = hospital.finance;
+const n = (v: number) => Math.round(v).toLocaleString("en-US");
+
+const rows: {
+  input: string;
+  value: string;
+  source: string;
+  type: string;
+  ref: number | null;
+  measured?: boolean;
+}[] = [
+  {
+    input: "Staff on campus",
+    value: n(f.inputs.staff),
+    source: `${n(f.inputs.squareFeet)} sq ft ÷ 628 sq ft per hospital worker, the federal staffing benchmark.`,
+    type: "Federal data",
+    ref: 6,
+  },
+  {
+    input: "Share without usable signal",
+    value: `${f.inputs.uncoveredShare * 100}%`,
+    source:
+      "A scenario: no usable signal anywhere on campus. The signal survey measures the real share.",
+    type: "Survey measures this",
+    ref: null,
+    measured: true,
+  },
+  {
+    input: "Hours lost a year",
+    value: `${f.inputs.hours} hrs`,
+    source:
+      "Per affected employee, from a 2019 survey of 500 managers across five sectors, including healthcare.",
+    type: "Industry survey",
+    ref: 4,
+  },
+  {
+    input: "Hourly wage",
+    value: `$${f.inputs.hourlyWage.toFixed(2)}`,
+    source: `${money(f.inputs.annualPay)} average annual hospital pay in ${f.inputs.wageArea}, 2025, ÷ 2,080 hours.`,
+    type: "Federal data",
+    ref: 5,
+  },
 ];
 
 export default function Evidence() {
@@ -54,35 +65,48 @@ export default function Evidence() {
         your coverage, is what the signal survey measures.
       </p>
 
-      <Equation total={money(hospital.finance.annual)} />
-      <p className="five-year-line">
-        Over five years, if nothing changes:{" "}
-        <strong>{money(hospital.finance.fiveYear)}</strong> (not discounted).
-      </p>
-
-      <div className="section">
-        <h2>Where each input comes from.</h2>
-        <div className="source-table" role="table" aria-label="Model inputs">
-          <div role="row" className="source-head">
+      <section className="section" id="calculation">
+        <h2>The Alexian calculation.</h2>
+        <div className="calc-table" role="table" aria-label="Model inputs">
+          <div role="row" className="calc-head">
             <span role="columnheader">Input</span>
+            <span role="columnheader">Value</span>
             <span role="columnheader">Source</span>
             <span role="columnheader">Type</span>
           </div>
-          {inputs.map(([input, text, type, ref]) => (
-            <div role="row" key={input}>
-              <strong role="cell">{input}</strong>
+          {rows.map((r) => (
+            <div
+              role="row"
+              key={r.input}
+              className={r.measured ? "measured" : ""}
+            >
+              <strong role="cell">{r.input}</strong>
+              <b role="cell" className="calc-value">
+                {r.value}
+              </b>
               <p role="cell">
-                {text}
-                {ref !== null && <Ref id={ref} />}
+                {r.source}
+                {r.ref !== null && <Ref id={r.ref} />}
               </p>
               <span role="cell" className="tag">
-                {type}
+                {r.type}
               </span>
             </div>
           ))}
+          <div role="row" className="calc-total">
+            <strong role="cell">Possible annual cost</strong>
+            <b role="cell" className="calc-value">
+              {money(f.annual)}
+            </b>
+            <p role="cell">
+              {money(f.fiveYear)} over five years if nothing changes (not
+              discounted).
+            </p>
+            <span role="cell" />
+          </div>
         </div>
         <p>
-          The equation follows the Quiet Financial Loss Calculator, methodology
+          Calculated with the Quiet Financial Loss Calculator, methodology
           version 2.0.
           <Ref id={7} />{" "}
           <a
@@ -94,18 +118,47 @@ export default function Evidence() {
             Run your own numbers <ArrowUpRight size={18} />
           </a>
         </p>
-        <Caveat />
-      </div>
+      </section>
 
-      <div className="section">
-        <h2>
-          Why time gets lost.
-        </h2>
-        <p className="lead">
-          These studies explain how a weak signal turns into lost time and
-          stress. They are not hospital measurements, and the estimate does not
-          use their percentages.
-        </p>
+      <section className="section" id="conservative">
+        <h2>Conservative by design.</h2>
+        <ul className="conservative-list">
+          <li>
+            <strong>Wages only.</strong> Benefits and overhead are left out, so
+            the hourly value is lower than the full cost of staff time.
+            <Ref id={5} />
+          </li>
+          <li>
+            <strong>One shift of staff.</strong> The benchmark counts main-shift
+            workers only, with no adjustment for a hospital that runs around
+            the clock. Building codes assume two to three times as many people
+            in a building this size.
+            <Ref id={8} />
+          </li>
+          <li>
+            <strong>Direct time only.</strong> An optional attention allowance
+            would raise the figure to {money(f.withAllowance)} a year. We leave
+            it out.
+            <Ref id={7} />
+          </li>
+        </ul>
+        <Caveat />
+      </section>
+
+      <section className="section" id="voices">
+        <h2>What people told us.</h2>
+        <div className="voice-grid">
+          {voices.map((v) => (
+            <figure key={v.who}>
+              <blockquote>“{v.quote}”</blockquote>
+              <figcaption>{v.who}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="why-time">
+        <h2>Why time gets lost.</h2>
         <div className="science-grid">
           <article className="yellow">
             <strong className="science-stat">60%</strong>
@@ -118,7 +171,6 @@ export default function Evidence() {
             <span className="tag">Industry survey</span>
           </article>
           <article className="blue">
-            <strong className="science-stat">Focus</strong>
             <h3>An unanswered phone distracts.</h3>
             <p>
               People unable to answer a ringing phone reported more anxiety and
@@ -128,7 +180,6 @@ export default function Evidence() {
             <span className="tag">Peer-reviewed study</span>
           </article>
           <article className="coral">
-            <strong className="science-stat">Stress</strong>
             <h3>Interruptions raise strain.</h3>
             <p>
               Interrupted workers reported more stress, frustration and effort.
@@ -137,17 +188,7 @@ export default function Evidence() {
             <span className="tag">Peer-reviewed study</span>
           </article>
         </div>
-      </div>
-
-      <div className="evidence-note">
-        <h2>A higher scenario.</h2>
-        <p>
-          The calculator can add a 1% attention allowance (20.8 hours), for
-          64.8 hours a year in total. We leave it out of the headline because
-          it may overlap with the direct time already counted.
-          <Ref id={7} />
-        </p>
-      </div>
+      </section>
 
       <div className="support-close">
         <h2>
@@ -157,7 +198,7 @@ export default function Evidence() {
         </h2>
         <CTA />
       </div>
-      <Sources ids={[1, 2, 3, 4, 5, 6, 7]} />
+      <Sources ids={[1, 2, 3, 4, 5, 6, 7, 8]} />
     </div>
   );
 }

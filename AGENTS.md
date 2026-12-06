@@ -4,7 +4,7 @@ Build an honest, personalized hospital executive briefing that leads to a signal
 
 ## Structure
 
-Three content routes: / (five sections: hero with the estimate and hospital address, how the loss happens, where the number comes from, the right path depends on the evidence, request form (with the survey request)), /evidence (merged science and method), /why-mca. /science, /methodology and /human-cost redirect to /evidence. API and metadata routes are infrastructure.
+Three content routes: / (five sections: hero with the estimate and hospital address, how the loss happens, where the number comes from, the right path depends on the evidence, request form (with the survey request)), /evidence (merged science and method), /why-mca (company profile from the MCA Profile 5-26-26 deck: numbers, BJC and MoBAP case studies, healthcare experience, MCA's unique project management framework, sales contact; data in src/data/mca.ts; never use the internal names "PQX" or "DLT"). /science, /methodology and /human-cost redirect to /evidence. API and metadata routes are infrastructure.
 
 Goal of every page: the reader understands the hidden cost of poor coverage and requests a signal survey. Keep copy short. State the estimate's limits once, in one caveat block, plus source notes; do not repeat caveats in every section. Never show internal build notes ("supplied", "project brief", "pending", "awaiting", "demonstration") on the homepage or evidence page.
 

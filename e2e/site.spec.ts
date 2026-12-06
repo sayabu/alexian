@@ -101,3 +101,16 @@ test("reduced motion and keyboard skip link", async ({ page }) => {
     ),
   ).toBe("auto");
 });
+test("why MCA shows the company profile", async ({ page }) => {
+  await page.goto("/why-mca");
+  await expect(page.locator("h1")).toContainText("A proven healthcare DAS partner.");
+  await expect(page.locator("#proven-at-scale")).toContainText("41 buildings");
+  await expect(page.locator("main")).toContainText("20,000+");
+  await expect(page.locator("main")).not.toContainText(/pending|awaiting|PQX|DLT/);
+  for (const img of await page.locator("#proven-at-scale img").all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
